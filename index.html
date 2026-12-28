@@ -152,12 +152,117 @@ dialog{padding:20px}.tools .row{flex-wrap:wrap}.task{gap:9px;margin:0 12px}.meta
 @media(max-width:380px){.help svg{display:none}.brand,.help{font-size:.9rem}.bar{padding:0 11px}}
 @media(min-width:736px){.topline{position:sticky;z-index:2;top:0;background:var(--bg);padding:14px 0;margin:-14px 0 12px}aside{top:110px;max-height:calc(100vh - 120px)}}
 
+
+.bar{justify-content:flex-start;gap:clamp(24px,5vw,68px)}
+.bar nav{align-self:stretch;display:flex;gap:24px}
+.bar nav a{position:relative;display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;text-decoration:none;padding:0 6px}
+.bar nav a[aria-current],.bar nav a:hover{color:var(--blue)}
+.bar nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue);border-radius:3px 3px 0 0}
+#how{margin-left:auto}
+#chatPanel{max-width:1130px;margin:32px auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start}
+.conversation{display:flex;flex-direction:column;overflow:auto;height:clamp(520px,calc(100dvh - 144px),860px)}
+.chatHeading{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+.chatHeading h1{font-size:1.55rem;letter-spacing:-.7px}
+#chatState{font-size:.875rem;color:var(--muted);margin-top:4px}
+#chatState.bad,#chatError{color:#ab3026}
+#chatError{font-size:.9rem;margin-top:8px}
+#stream{flex:1;min-height:120px;overflow:auto;background:#f8faff;padding:18px 22px;overscroll-behavior:contain;scrollbar-width:thin}
+#stream:focus-visible{outline:2px solid #aebfe8;outline-offset:-2px}
+#older{margin:0 auto 15px;display:flex;padding:5px}
+#emptyChat{text-align:center;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);font-size:.96rem}
+#emptyChat .icon{width:46px;height:46px;color:#7191d8;stroke-width:1.45}
+#emptyChat h2{color:#233b65;font-size:1.22rem;margin:14px 0 6px}
+#messages{display:flex;flex-direction:column;align-items:start;gap:14px}
+.message{background:white;border:1px solid #dfe7f3;border-radius:4px 15px 15px;padding:10px 15px 12px;max-width:90%;min-width:145px;box-shadow:0 1px 3px #1f406806}
+.message.mine{align-self:end;background:#e8f0ff;border-color:#d6e5ff;border-radius:15px 4px 15px 15px}
+.message p{white-space:pre-wrap;overflow-wrap:anywhere}
+.byline{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:.81rem;color:var(--muted);margin-bottom:4px}
+.byline b{color:#355694;font-weight:600}
+#composer{padding:12px 18px 18px;border-top:1px solid var(--line)}
+.publicNote{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.805rem;line-height:1.35;margin-bottom:10px}
+.publicNote .icon{width:16px;height:16px;color:#5271a7}
+.draft{display:flex;align-items:end;gap:6px;border:1px solid #bdcfe8;border-radius:14px;padding:6px}
+.draft:focus-within{border-color:#7296ed;box-shadow:0 0 0 3px #2856cf0f}
+#chatText{border:none;resize:none;min-height:40px;max-height:134px;box-shadow:none;padding:9px 3px;border-radius:0}
+#clip,#sendChat{width:40px;min-height:40px;padding:0;flex-shrink:0}
+#clip .icon{width:22px;height:22px}
+#sendChat:disabled{background:#6688d9;border-color:transparent;box-shadow:none}
+#pending{max-height:min(19dvh,160px);overflow:auto}
+#pending:not(:empty){padding-bottom:8px}
+.fileChip{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;background:#edf3fd;color:#234991;margin-top:5px;width:100%;font-size:.9rem;text-align:left;white-space:normal;overflow-wrap:anywhere;font-weight:500;min-height:40px}
+.fileChip span{margin-right:auto;min-width:0}
+.fileChip small{color:#516586;white-space:nowrap}
+.fileChip img{flex:none;object-fit:cover;width:38px;height:38px;border-radius:5px}
+.fileChip .plain{width:30px;height:30px}
+button.fileChip:hover,.mine button.fileChip{background:#dce9ff}
+button.fileChip .icon{width:17px}
+#composer footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;font-size:.79rem;color:var(--muted)}
+#progress{width:100%;accent-color:var(--blue);height:8px}
+#changelog{padding:19px 21px}
+#changelog summary{display:flex;align-items:center;gap:8px;font-size:1.1rem;letter-spacing:-.35px;list-style:none}
+#changelog summary::-webkit-details-marker{display:none}
+#changelog summary .icon{color:var(--blue)}
+#changelog summary::after{content:'';margin-left:auto;width:7px;height:7px;border:solid #667899;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+#changelog[open] summary::after{transform:rotate(225deg)}
+#releases article{margin-top:16px;border-top:1px solid #e6ecf5;padding-top:14px}
+#releases time{color:var(--muted);font-size:.82rem}
+#releases h3{margin:4px 0 5px;font-size:1.01rem;line-height:1.32}
+#releases p{color:#485a76;font-size:.92rem}
+#photoDialog{max-width:min(780px,95vw);padding:14px}
+#photoDialog img{max-width:100%;max-height:72dvh;display:block;margin:10px auto}
+#photoDialog .row{overflow-wrap:anywhere}
+#photoDialog a{color:var(--blue);font-size:.93rem}
+@media(max-width:850px){
+#chatPanel{grid-template-columns:100%;padding:0 16px;margin:18px auto;gap:12px;max-width:700px}
+#changelog{grid-row:1;padding:12px 16px}
+#changelog summary{font-size:1rem}
+.conversation{height:calc(100dvh - 185px);min-height:465px}
+#stream{padding:14px}
+.chatHeading{padding:14px 16px}
+.chatHeading h1{font-size:1.32rem}
+#composer{padding:10px 12px 12px}
+#emptyChat{font-size:.88rem}
+#emptyChat h2{margin-top:8px}
+}
+@media(max-width:665px){
+#how span{display:none}
+.help .icon{display:block;width:21px;height:21px}
+#how{min-height:40px;min-width:26px}
+.bar{gap:12px}
+.bar nav{margin-left:auto;gap:12px}
+.bar nav a{font-size:.94rem;padding:0 4px;gap:5px}
+#chatPanel{margin:12px auto;padding:0 10px;gap:10px}
+.conversation{height:calc(100dvh - 151px - env(safe-area-inset-bottom))}
+#chatState{font-size:.8rem}
+#composer footer{font-size:.75rem}
+.publicNote{font-size:.77rem}
+}
+@media(max-width:410px){
+.bar nav{gap:7px}
+.bar nav a{font-size:.9rem}
+.bar nav .icon{display:none}
+.bar{gap:5px;padding-inline:11px}
+.brand{font-size:1rem}
+}
+@media(max-width:350px){
+.brand{font-size:.92rem;gap:6px}
+.logo{width:28px;height:28px}
+.bar nav a{padding:0 2px;font-size:.85rem}
+#chatText{font-size:1rem}
+#clip,#sendChat{width:36px}
+.draft{gap:2px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10M3 15h18"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1 .8-1.7 1-1.7 2.5m0 3h.01"/></symbol>
+<symbol id="bubble" viewBox="0 0 24 24"><path d="M7 18 3 21V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+<symbol id="attach" viewBox="0 0 24 24"><path d="m20.5 10.1-9 9a6 6 0 0 1-8.5-8.5l8-8A4 4 0 0 1 16.7 8.3l-8 8a2 2 0 0 1-2.9-2.9L13 6.3"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m3 9 18-6-6 18-4-8-8-4ZM11 13 21 3"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5m5-1a8 8 0 1 0-1.1 6"/></symbol>
+<symbol id="log" viewBox="0 0 24 24"><path d="M4 5v5h5m-5-1a8.5 8.5 0 1 1 .2 6M12 7v5l3 2"/></symbol>
 <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19l2.8-8h16l-2.6 8a1 1 0 0 1-1 .7H4z"/></symbol>
 <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5c2 1.8 5 3 8 3.5v5c0 5-4 8.5-8 10.5C8 19.5 4 16 4 11V6c3-.5 6-1.7 8-3.5Z"/><path d="m8.5 11.6 2.5 2.5 4.5-5"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
@@ -169,9 +274,11 @@ dialog{padding:20px}.tools .row{flex-wrap:wrap}.task{gap:9px;margin:0 12px}.meta
 </defs></svg>
 <header><div class="bar">
 <button class="brand" id="home"><span class="logo"><svg class="icon"><use href="#grid"/></svg></span>Набор работ</button>
-<button id="how" class="link help"><svg class="icon"><use href="#help"/></svg>Как пользоваться</button>
+<nav aria-label="Разделы проекта"><a id="workTab" href="#works" aria-current="page">Работы</a><a href="#chat" id="chatTab"><svg class="icon" aria-hidden="true"><use href="#bubble"/></svg>Чат</a></nav>
+<button id="how" class="link help" aria-label="Как пользоваться"><svg class="icon"><use href="#help"/></svg><span>Как пользоваться</span></button>
 </div></header>
 <main>
+<div id="workPanel">
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden>
 <section id="start">
 <h1>Работы за месяц</h1>
@@ -243,7 +350,43 @@ dialog{padding:20px}.tools .row{flex-wrap:wrap}.task{gap:9px;margin:0 12px}.meta
 </div></div>
 </div>
 </section>
+</div>
+<section id="chatPanel" hidden aria-labelledby="chatTitle">
+<div class="conversation card">
+  <div class="chatHeading row">
+    <div><h1 id="chatTitle">Чат проекта</h1><p id="chatState" role="status">Загружаем сообщения…</p></div>
+    <button class="plain" id="refreshChat" aria-label="Обновить сообщения" title="Обновить сообщения"><svg class="icon"><use href="#refresh"/></svg></button>
+  </div>
+  <div id="stream" tabindex="0" aria-label="Сообщения">
+    <button id="older" class="link" hidden>Показать предыдущие</button>
+    <div id="messages" role="log" aria-live="polite" aria-label="Предложения"></div>
+    <div id="emptyChat" hidden><svg class="icon"><use href="#bubble"/></svg><h2>Что можно улучшить?</h2><p>Напишите идею или опишите ошибку.<br>К сообщению можно добавить скриншот или файл.</p></div>
+  </div>
+  <form id="composer" autocomplete="off">
+    <p class="publicNote"><svg class="icon"><use href="#shield"/></svg><span>Сообщения и файлы видны всем. Уберите личные данные перед отправкой.</span></p>
+    <div id="pending"></div>
+    <div class="draft">
+      <input id="chatFiles" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.xlsx,.docx,.txt,.csv" multiple hidden>
+      <button class="plain" type="button" id="clip" title="Прикрепить фото или файл" aria-label="Прикрепить фото или файл"><svg class="icon"><use href="#attach"/></svg></button>
+      <textarea id="chatText" aria-label="Сообщение" rows="1" maxlength="2000" placeholder="Написать сообщение…"></textarea>
+      <button class="primary" type="submit" id="sendChat" title="Отправить" aria-label="Отправить" disabled><svg class="icon"><use href="#send"/></svg></button>
+    </div>
+    <footer><span id="fileStatus">До 10 файлов, всего до 100 МБ</span><span id="counter">0 / 2000</span></footer>
+    <progress id="progress" max="100" value="0" aria-label="Загрузка файлов" hidden></progress>
+    <div id="chatError" role="alert" hidden></div>
+  </form>
+</div>
+<details id="changelog" class="card" open>
+  <summary><svg class="icon"><use href="#log"/></svg>Что нового</summary>
+  <div id="releases"></div>
+</details>
+</section>
 </main>
+<dialog id="photoDialog" aria-labelledby="photoTitle">
+  <div class="row"><strong id="photoTitle"></strong><button class="plain" data-close aria-label="Закрыть фото"><svg class="icon"><use href="#close"/></svg></button></div>
+  <img id="photo" alt="Фото из сообщения">
+  <a id="savePhoto" download>Скачать фото</a>
+</dialog>
 <dialog id="guide">
 <div class="row"><h2>Как собрать набор работ</h2><button class="plain" data-close aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button></div>
 <p>Откройте книгу Excel с листом «Заявки». Выберите месяц. По умолчанию учитываются только строки со статусом «Выполнено» по фактической дате.</p>
@@ -252,6 +395,7 @@ dialog{padding:20px}.tools .row{flex-wrap:wrap}.task{gap:9px;margin:0 12px}.meta
 <p>Под заявкой нажмите «Добавить» и укажите название материала. Остальные поля можно заполнить позже. Чтобы изменить позицию, нажмите на карандаш рядом с ней. Для удаления нажмите на корзину.</p>
 <p>Каждый материал займёт отдельную строку на листе «Набор работ». Если позиций больше выбранного минимума, в Excel попадут все. Если меньше, останутся свободные строки для 1С. На листе «Реестр» можно сверить заявки с исходником.</p>
 <p>Файл остаётся на устройстве. После закрытия вкладки правки в браузере исчезнут. Сохраните результат кнопкой «Скачать Excel».</p>
+<p>На вкладке «Чат» можно предложить улучшение и посмотреть, что изменилось. При переключении между разделами книга и правки сохраняются. В общий чат попадут только отправленный вами текст и выбранные там вложения.</p>
 <button class="primary" data-close>Понятно</button>
 </dialog>
 <dialog id="editor"><form id="editForm">
@@ -811,11 +955,12 @@ $('file').onchange=()=>load($('file').files[0]);
 $('drop').onclick=$('replace').onclick=()=>{if(!loading)$('file').click()};
 for(const event of ['dragenter','dragover','dragleave','drop'])window.addEventListener(event,e=>{
   e.preventDefault();$('drop').classList.toggle('over',event==='dragover'||event==='dragenter');
-  if(event==='drop'&& !$('start').hidden)load(e.dataTransfer.files[0]);
+  if(event==='drop'&&!$('workPanel').hidden&&!$('start').hidden)load(e.dataTransfer.files[0]);
 });
 $('how').onclick=()=>$('guide').showModal();
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 $('home').onclick=()=>{
+  if($('workPanel').hidden){location.hash='works';return}
   if(loading||$('workspace').hidden)return;
   if(hasChanges()&&!confirm('Закрыть текущий файл? Введённые материалы и правки в браузере будут потеряны.'))return;
   resetMaterials();records=[];available=[];shown=[];editing=null;skips.clear();edits.clear();
@@ -833,6 +978,269 @@ $('demo').onclick=()=>{
   launch(sample,'Пример с вымышленными данными');$('period').value='2026-11';resetPeople();
 };
 
+
+;(()=>{
+  const api='https://script.google.com/macros/s/AKfycbyEbAYAOJt22XgVIWp8eAvezuzz8XpgCMMscMCk2mvUYQLxZGPOVhgT2twcXi6e-2U/exec';
+  const releases=[
+    ['2026-12-28','Чат проекта','Можно предложить улучшение, приложить скриншот или документ. Обсуждение открывается без входа.'],
+    ['2026-12-21','Материалы по заявкам','Добавляйте материалы под каждой работой. В Excel у каждой позиции будет своя строка.'],
+    ['2026-12-21','Отчёт за месяц','Выберите выполненные заявки, проверьте адреса и скачайте набор работ с реестром.']
+  ];
+  const panel=$('chatPanel'),stream=$('stream'),text=$('chatText'),submit=$('sendChat'),status=$('chatState');
+  const limit=100*1024*1024,part=4*1024*1024;
+  const waiting=[],rendered=new Map(),mine=new Set();
+  const formats=/\.(jpg|jpeg|png|webp|pdf|xlsx|docx|txt|csv)$/i;
+  const errors={size:'Размер вложений превышает 100 МБ.',format:'Проверьте тип и содержимое файлов. Подойдут JPG, PNG, WebP, PDF, XLSX, DOCX, TXT и CSV.',
+    invalid:'Не удалось принять сообщение. Проверьте вложения и текст.',missing:'Вложение недоступно.',
+    slow:'Подождите несколько секунд перед следующей отправкой.',busy:'Чат занят, повторите отправку чуть позже.',
+    limit:'Достигнут лимит хранилища чата. Попробуйте позже.',incomplete:'Загрузите вложения заново.',
+    server:'Сервис чата временно недоступен. Повторите попытку.'};
+  let timer,scrollYWork=0,previous=0,busy=false,sending=false,lastRead=-1,key='',previewURL='';
+  const total=()=>waiting.reduce((s,f)=>s+f.file.size,0);
+  const bytes=n=>n<1024?n+' Б':n<1048576?Math.ceil(n/1024)+' КБ':(n/1048576).toLocaleString('ru-RU',{maximumFractionDigits:2})+' МБ';
+  const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  function warn(message=''){
+    $('chatError').hidden=!message;
+    $('chatError').textContent=message;
+  }
+  function state(message,bad=false){
+    status.textContent=message;status.classList.toggle('bad',bad);
+  }
+  function updateStatus(){
+    state('Обновлено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+  }
+  async function request(query,payload){
+    const c=new AbortController(),timeout=setTimeout(()=>c.abort(),payload?.op==='part'||query.startsWith('?file=')?240000:45000);
+    try{
+      const r=await fetch(api+query,{method:payload?'POST':'GET',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+        body:payload?JSON.stringify(payload):undefined,signal:c.signal});
+      if(!r.ok)throw Error();
+      const data=await r.json();
+      if(data.error)throw Object.assign(Error(errors[data.error]||errors.server),{reason:data.error});
+      return data;
+    }catch(e){
+      if(e.reason)throw e;
+      throw Error('Нет связи с чатом. Проверьте интернет и повторите попытку.');
+    }finally{clearTimeout(timeout)}
+  }
+  function chip(file,tag='div'){
+    const node=makeElement(tag,null,'fileChip');
+    node.innerHTML=icon('attach');
+    node.append(makeElement('span',file.name),makeElement('small',bytes(file.size)));
+    return node;
+  }
+  $('photoDialog').onclose=()=>{
+    $('photo').removeAttribute('src');$('savePhoto').removeAttribute('href');
+    URL.revokeObjectURL(previewURL);previewURL='';
+  };
+  function attachment(file,id,index){
+    const node=chip(file,'button'),label=node.querySelector('small');
+    const image=['image/png','image/jpeg','image/webp'].includes(file.type);
+    node.title=image?'Посмотреть фото':'Скачать файл';
+    node.onclick=async()=>{
+      node.disabled=true;warn();
+      try{
+        const blocks=[];let offset=0;
+        while(offset<file.size){
+          label.textContent=Math.floor(offset/file.size*100)+' %';
+          const r=await request('?file='+id+'-'+index+'&offset='+offset);
+          const data=Uint8Array.from(atob(r.data),c=>c.charCodeAt(0));
+          if(r.offset!==offset||r.size!==file.size||!data.length||offset+data.length>file.size)throw Error(errors.missing);
+          blocks.push(data);offset+=data.length;
+        }
+        const url=URL.createObjectURL(new Blob(blocks,{type:image?file.type:'application/octet-stream'}));
+        if(image){
+          if(panel.hidden||$('photoDialog').open){URL.revokeObjectURL(url);return}
+          previewURL=url;$('photo').src=url;$('photoTitle').textContent=file.name;
+          $('savePhoto').href=url;$('savePhoto').download=file.name;$('photoDialog').showModal();
+        }else{
+          const a=makeElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();
+          setTimeout(()=>URL.revokeObjectURL(url),60000);
+        }
+      }catch(e){warn(e.message)}
+      finally{node.disabled=false;label.textContent=bytes(file.size)}
+    };
+    return node;
+  }
+  function showMessage(m){
+    if(rendered.has(m.id))return;
+    const node=makeElement('article',null,'message'+(mine.has(m.id)?' mine':''));
+    const by=makeElement('div',null,'byline'),time=makeElement('time');
+    time.dateTime=m.created;
+    time.textContent=new Date(m.created).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    by.append(makeElement('b',mine.has(m.id)?'Вы':'Гость'),time);
+    node.append(by);
+    if(m.text)node.append(makeElement('p',m.text));
+    m.files.forEach((f,i)=>node.append(attachment(f,m.id,i)));
+    const next=[...rendered.keys()].filter(id=>id>m.id).sort((a,b)=>a-b)[0];
+    $('messages').insertBefore(node,rendered.get(next)||null);
+    rendered.set(m.id,node);
+    $('emptyChat').hidden=true;
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(!panel.hidden&&!document.hidden)timer=setTimeout(()=>refresh(),30000);
+  }
+  async function refresh(older=false){
+    if(busy||panel.hidden||document.hidden)return;
+    busy=true;$('refreshChat').disabled=$('older').disabled=true;
+    if(lastRead===-1)state('Загружаем сообщения…');
+    try{
+      const r=await request(older?'?before='+previous:'');
+      const pin=stream.scrollHeight-stream.scrollTop-stream.clientHeight<70||lastRead===-1;
+      const before=stream.scrollHeight;
+      if(!older&&lastRead!==-1&&r.next-lastRead>40){
+        rendered.clear();$('messages').replaceChildren();lastRead=-1;
+      }
+      if(older||lastRead===-1||!rendered.size)previous=r.previous;
+      if(!older){
+        for(const [id,n] of rendered){
+          if(id>=Math.max(1,r.previous)&&id<=r.next&&!r.messages.some(m=>m.id===id)){n.remove();rendered.delete(id)}
+        }
+        lastRead=r.next;
+      }
+      r.messages.forEach(showMessage);
+      $('emptyChat').hidden=!!rendered.size;
+      $('older').hidden=!previous;
+      if(older)stream.scrollTop+=stream.scrollHeight-before;
+      else if(pin)stream.scrollTop=stream.scrollHeight;
+      updateStatus();
+    }catch(e){state('Не удалось обновить чат. Нажмите ↻ для повтора.',true)}
+    finally{busy=false;$('refreshChat').disabled=$('older').disabled=false;schedule()}
+  }
+  $('refreshChat').onclick=()=>refresh();
+  $('older').onclick=()=>refresh(true);
+  function controls(){
+    $('clip').disabled=sending||waiting.length===10;
+    submit.disabled=sending||(!text.value.trim()&&!waiting.length);
+    text.readOnly=sending;
+    $('counter').textContent=text.value.length+' / 2000';
+    $('pending').querySelectorAll('button').forEach(b=>b.disabled=sending);
+    if(!sending){
+      $('fileStatus').textContent=waiting.length?waiting.length+' из 10 · '+bytes(total())+' из 100 МБ':'До 10 файлов, всего до 100 МБ';
+      $('progress').hidden=true;
+    }
+  }
+  function resetKey(){key='';for(const f of waiting)f.offset=0}
+  function remove(i){
+    const [item]=waiting.splice(i,1);
+    if(item.preview)URL.revokeObjectURL(item.preview);
+    resetKey();displayFiles();warn();
+  }
+  function displayFiles(){
+    $('pending').replaceChildren();
+    waiting.forEach(({file,preview},i)=>{
+      const node=chip(file);
+      if(preview){
+        const img=makeElement('img');img.src=preview;img.alt='';
+        node.firstChild.replaceWith(img);
+      }
+      const del=makeElement('button',null,'plain');
+      del.type='button';del.innerHTML=icon('close');del.setAttribute('aria-label','Убрать '+file.name);
+      del.onclick=()=>remove(i);node.append(del);$('pending').append(node);
+    });
+    controls();
+  }
+  function attach(files){
+    if(sending||!files.length)return;
+    if(waiting.length+files.length>10)return warn('В одном сообщении можно отправить до 10 файлов.');
+    if(files.reduce((s,f)=>s+f.size,total())>limit)return warn(errors.size);
+    for(const f of files){
+      if(!formats.test(f.name)||!f.size)return warn(errors.format);
+      if(f.name.length>100||/[\x00-\x1f<>:"/\\|?*\u202a-\u202e\u2066-\u2069]/.test(f.name))return warn('Сократите имя файла до 100 символов и уберите специальные знаки.');
+    }
+    resetKey();warn();
+    for(const file of files)waiting.push({file,offset:0,preview:/\.(jpg|jpeg|png|webp)$/i.test(file.name)?URL.createObjectURL(file):''});
+    displayFiles();$('pending').scrollTop=$('pending').scrollHeight;
+  }
+  $('clip').onclick=()=>$('chatFiles').click();
+  $('chatFiles').onchange=e=>{attach([...e.target.files]);e.target.value=''};
+  panel.addEventListener('drop',e=>attach([...e.dataTransfer.files]));
+  text.onpaste=e=>{if(e.clipboardData?.files.length){e.preventDefault();attach([...e.clipboardData.files])}};
+  text.oninput=()=>{
+    text.style.height='auto';text.style.height=Math.min(134,text.scrollHeight)+'px';
+    controls();
+  };
+  text.onkeydown=e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!submit.disabled){e.preventDefault();$('composer').requestSubmit()}
+  };
+  function encode(slice){
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result.split(',')[1]);
+      reader.onerror=()=>reject(Error('Не удалось прочитать файл. Прикрепите его заново.'));
+      reader.readAsDataURL(slice);
+    });
+  }
+  function progress(index){
+    const done=waiting.reduce((s,f)=>s+f.offset,0),percent=Math.floor(done/total()*100);
+    $('progress').value=percent;$('progress').hidden=false;
+    $('fileStatus').textContent='Файл '+(index+1)+' из '+waiting.length+' · '+percent+' %';
+  }
+  $('composer').onsubmit=async e=>{
+    e.preventDefault();
+    if(sending||submit.disabled)return;
+    if(!key)key=token();
+    sending=true;warn();controls();
+    try{
+      for(const [index,item] of waiting.entries()){
+        const {file}=item;
+        while(item.offset<file.size){
+          progress(index);
+          const offset=item.offset,data=await encode(file.slice(offset,offset+part));
+          const parameters={op:'part',key,index,offset,name:file.name,size:file.size,data};
+          let r;
+          try{r=await request('',parameters)}catch(e){
+            if(e.reason&&e.reason!=='busy')throw e;
+            $('fileStatus').textContent='Повторяем передачу файла '+(index+1)+'…';
+            r=await request('',parameters);
+          }
+          if(!Number.isInteger(r.offset)||r.offset<0||r.offset>file.size||r.offset===offset)throw Error(errors.server);
+          item.offset=r.offset;
+          progress(index);
+        }
+      }
+      $('fileStatus').textContent='Отправляем сообщение…';
+      const r=await request('',{op:'post',key,text:text.value.trim(),count:waiting.length});
+      if(!r.message)throw Error(errors.server);
+      mine.add(r.message.id);
+      if(rendered.has(r.message.id)){rendered.get(r.message.id).remove();rendered.delete(r.message.id)}
+      showMessage(r.message);stream.scrollTop=stream.scrollHeight;
+      text.value='';text.style.height='auto';
+      for(const item of waiting)if(item.preview)URL.revokeObjectURL(item.preview);
+      waiting.length=0;resetKey();displayFiles();updateStatus();schedule();
+    }catch(e){
+      if(e.reason==='incomplete'||e.reason==='invalid')resetKey();
+      warn(e.message+' Черновик сохранён в этой вкладке.');
+    }finally{sending=false;controls()}
+  };
+  for(const [date,title,body] of releases){
+    const node=makeElement('article'),d=makeElement('time');
+    d.dateTime=date;d.textContent=new Date(date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    node.append(d,makeElement('h3',title),makeElement('p',body));$('releases').append(node);
+  }
+  const compact=matchMedia('(max-width:850px)');
+  function layout(){$('changelog').open=!compact.matches}
+  layout();compact.addEventListener('change',layout);
+  function route(){
+    const chat=location.hash==='#chat';
+    if(chat&&panel.hidden)scrollYWork=window.scrollY;
+    $('workPanel').hidden=chat;panel.hidden=!chat;
+    $(chat?'workTab':'chatTab').removeAttribute('aria-current');
+    $(chat?'chatTab':'workTab').setAttribute('aria-current','page');
+    document.title=chat?'Чат проекта · Набор работ':'Набор работ';
+    if(chat){
+      $('notice').hidden=true;window.scrollTo(0,0);refresh();
+    }else{
+      clearTimeout(timer);window.scrollTo(0,scrollYWork);
+      if($('photoDialog').open)$('photoDialog').close();
+    }
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else refresh()});
+  window.addEventListener('hashchange',route);
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  route();
+})();
 
 </script>
 </body></html>
