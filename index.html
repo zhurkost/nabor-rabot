@@ -163,6 +163,16 @@ dialog{padding:20px}.tools .row{flex-wrap:wrap}.task{gap:9px;margin:0 12px}.meta
 .conversation{display:flex;flex-direction:column;overflow:auto;height:clamp(520px,calc(100dvh - 144px),860px)}
 .chatHeading{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
 .chatHeading h1{font-size:1.55rem;letter-spacing:-.7px}
+.chatActions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+#clearChat{color:#aa352d;min-height:40px;padding:0 10px;gap:6px;border-radius:9px;font-size:.88rem}
+#clearChat .icon{width:17px;height:17px}
+#clearChat:hover:enabled{background:#fff0ee}
+#clearChat:disabled{color:var(--muted);opacity:.68}
+#clearDialog{max-width:min(430px,94vw)}
+#clearDialog .row{justify-content:flex-end;gap:20px;flex-wrap:wrap}
+#clearDialog .link{min-height:42px}
+#confirmClear{background:#b3312a;border-color:#a92d26;padding-inline:16px}
+#confirmClear:hover{background:#952922}
 #chatState{font-size:.875rem;color:var(--muted);margin-top:4px}
 #chatState.bad,#chatError{color:#ab3026}
 #chatError{font-size:.9rem;margin-top:8px}
@@ -238,6 +248,11 @@ button.fileChip .icon{width:17px}
 .publicNote{font-size:.77rem}
 }
 @media(max-width:410px){
+.chatActions{gap:1px}
+#clearChat{padding:0 4px;gap:4px;font-size:.81rem}
+.chatHeading{gap:3px;padding-inline:11px}
+.chatHeading h1{font-size:1.15rem}
+.chatHeading #chatState{font-size:.77rem}
 .bar nav{gap:7px}
 .bar nav a{font-size:.9rem}
 .bar nav .icon{display:none}
@@ -245,6 +260,8 @@ button.fileChip .icon{width:17px}
 .brand{font-size:1rem}
 }
 @media(max-width:350px){
+#clearChat .icon{display:none}
+#confirmClear{padding-inline:11px;font-size:.92rem}
 .brand{font-size:.92rem;gap:6px}
 .logo{width:28px;height:28px}
 .bar nav a{padding:0 2px;font-size:.85rem}
@@ -355,7 +372,10 @@ button.fileChip .icon{width:17px}
 <div class="conversation card">
   <div class="chatHeading row">
     <div><h1 id="chatTitle">Чат проекта</h1><p id="chatState" role="status">Загружаем сообщения…</p></div>
-    <button class="plain" id="refreshChat" aria-label="Обновить сообщения" title="Обновить сообщения"><svg class="icon"><use href="#refresh"/></svg></button>
+    <div class="chatActions">
+      <button class="plain" id="refreshChat" aria-label="Обновить сообщения" title="Обновить сообщения"><svg class="icon"><use href="#refresh"/></svg></button>
+      <button id="clearChat" disabled aria-haspopup="dialog" title="Очистить чат для всех"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg>Очистить чат</button>
+    </div>
   </div>
   <div id="stream" tabindex="0" aria-label="Сообщения">
     <button id="older" class="link" hidden>Показать предыдущие</button>
@@ -382,6 +402,14 @@ button.fileChip .icon{width:17px}
 </details>
 </section>
 </main>
+<dialog id="clearDialog" aria-labelledby="clearTitle" aria-describedby="clearWarning">
+  <h2 id="clearTitle">Очистить чат для всех?</h2>
+  <p id="clearWarning">Все сообщения и вложения будут удалены без архива. Вернуть их в чат не получится.</p>
+  <div class="row">
+    <button class="link" data-close autofocus>Отмена</button>
+    <button class="primary" id="confirmClear">Удалить для всех</button>
+  </div>
+</dialog>
 <dialog id="photoDialog" aria-labelledby="photoTitle">
   <div class="row"><strong id="photoTitle"></strong><button class="plain" data-close aria-label="Закрыть фото"><svg class="icon"><use href="#close"/></svg></button></div>
   <img id="photo" alt="Фото из сообщения">
@@ -982,6 +1010,7 @@ $('demo').onclick=()=>{
 ;(()=>{
   const api='https://script.google.com/macros/s/AKfycbyEbAYAOJt22XgVIWp8eAvezuzz8XpgCMMscMCk2mvUYQLxZGPOVhgT2twcXi6e-2U/exec';
   const releases=[
+    ['2026-12-28','Очистка чата','Любой участник может очистить чат для всех. После подтверждения сообщения и вложения удаляются без архива.'],
     ['2026-12-28','Чат проекта','Можно предложить улучшение, приложить скриншот или документ. Обсуждение открывается без входа.'],
     ['2026-12-21','Материалы по заявкам','Добавляйте материалы под каждой работой. В Excel у каждой позиции будет своя строка.'],
     ['2026-12-21','Отчёт за месяц','Выберите выполненные заявки, проверьте адреса и скачайте набор работ с реестром.']
@@ -994,7 +1023,10 @@ $('demo').onclick=()=>{
     invalid:'Не удалось принять сообщение. Проверьте вложения и текст.',missing:'Вложение недоступно.',
     slow:'Подождите несколько секунд перед следующей отправкой.',busy:'Чат занят, повторите отправку чуть позже.',
     limit:'Достигнут лимит хранилища чата. Попробуйте позже.',incomplete:'Загрузите вложения заново.',
+    changed:'В чате появились новые сообщения. Проверьте их и подтвердите очистку заново.',
+    partial:'Очистка не завершена. Часть файлов могла быть удалена. Повторите очистку.',
     server:'Сервис чата временно недоступен. Повторите попытку.'};
+  let clearedThrough=0,confirmThrough=0,clearing=false;
   let timer,scrollYWork=0,previous=0,busy=false,sending=false,lastRead=-1,key='',previewURL='';
   const total=()=>waiting.reduce((s,f)=>s+f.file.size,0);
   const bytes=n=>n<1024?n+' Б':n<1048576?Math.ceil(n/1024)+' КБ':(n/1048576).toLocaleString('ru-RU',{maximumFractionDigits:2})+' МБ';
@@ -1044,6 +1076,7 @@ $('demo').onclick=()=>{
         while(offset<file.size){
           label.textContent=Math.floor(offset/file.size*100)+' %';
           const r=await request('?file='+id+'-'+index+'&offset='+offset);
+          if(!node.isConnected)return;
           const data=Uint8Array.from(atob(r.data),c=>c.charCodeAt(0));
           if(r.offset!==offset||r.size!==file.size||!data.length||offset+data.length>file.size)throw Error(errors.missing);
           blocks.push(data);offset+=data.length;
@@ -1063,7 +1096,7 @@ $('demo').onclick=()=>{
     return node;
   }
   function showMessage(m){
-    if(rendered.has(m.id))return;
+    if(m.id<=clearedThrough||rendered.has(m.id))return;
     const node=makeElement('article',null,'message'+(mine.has(m.id)?' mine':''));
     const by=makeElement('div',null,'byline'),time=makeElement('time');
     time.dateTime=m.created;
@@ -1077,27 +1110,68 @@ $('demo').onclick=()=>{
     rendered.set(m.id,node);
     $('emptyChat').hidden=true;
   }
+  function applyClear(through){
+    if(!Number.isSafeInteger(through)||through<=clearedThrough)return;
+    clearedThrough=through;
+    for(const [id,node] of rendered){
+      if(id<=through){node.remove();rendered.delete(id);mine.delete(id)}
+    }
+    if($('photoDialog').open)$('photoDialog').close();
+    previous=0;
+    $('older').hidden=true;
+    $('emptyChat').hidden=!!rendered.size;
+  }
+  function syncActions(){
+    $('refreshChat').disabled=$('older').disabled=busy||clearing;
+    $('clearChat').disabled=busy||clearing||sending||(!rendered.size&&!previous);
+  }
+  $('clearChat').onclick=()=>{
+    confirmThrough=lastRead;
+    $('clearDialog').showModal();
+  };
+  $('confirmClear').onclick=async()=>{
+    if(clearing||!$('clearDialog').open)return;
+    $('clearDialog').close();
+    clearing=true;clearTimeout(timer);controls();warn();state('Очищаем чат…');
+    let failed=false;
+    try{
+      const r=await request('',{op:'clear',confirm:true,through:confirmThrough});
+      if(r.clearedThrough!==confirmThrough)throw Error();
+      applyClear(r.clearedThrough);
+      state('Чат очищен для всех');
+      notify('Чат очищен для всех');
+    }catch(e){
+      failed=true;
+      warn(e.reason?e.message:'Сервер не подтвердил очистку. Проверьте сообщения перед повтором.');
+    }finally{
+      clearing=false;controls();schedule();
+      if(failed)refresh();
+    }
+  };
   function schedule(){
     clearTimeout(timer);
     if(!panel.hidden&&!document.hidden)timer=setTimeout(()=>refresh(),30000);
   }
   async function refresh(older=false){
-    if(busy||panel.hidden||document.hidden)return;
-    busy=true;$('refreshChat').disabled=$('older').disabled=true;
+    if(busy||clearing||panel.hidden||document.hidden)return;
+    if($('clearDialog').open){schedule();return}
+    busy=true;syncActions();
     if(lastRead===-1)state('Загружаем сообщения…');
     try{
       const r=await request(older?'?before='+previous:'');
       const pin=stream.scrollHeight-stream.scrollTop-stream.clientHeight<70||lastRead===-1;
       const before=stream.scrollHeight;
+      const reset=r.clearedThrough>clearedThrough;
+      applyClear(r.clearedThrough);
       if(!older&&lastRead!==-1&&r.next-lastRead>40){
         rendered.clear();$('messages').replaceChildren();lastRead=-1;
       }
-      if(older||lastRead===-1||!rendered.size)previous=r.previous;
+      if(older||reset||lastRead===-1||!rendered.size)previous=r.previous;
       if(!older){
         for(const [id,n] of rendered){
           if(id>=Math.max(1,r.previous)&&id<=r.next&&!r.messages.some(m=>m.id===id)){n.remove();rendered.delete(id)}
         }
-        lastRead=r.next;
+        lastRead=Math.max(lastRead,r.next);
       }
       r.messages.forEach(showMessage);
       $('emptyChat').hidden=!!rendered.size;
@@ -1106,13 +1180,14 @@ $('demo').onclick=()=>{
       else if(pin)stream.scrollTop=stream.scrollHeight;
       updateStatus();
     }catch(e){state('Не удалось обновить чат. Нажмите ↻ для повтора.',true)}
-    finally{busy=false;$('refreshChat').disabled=$('older').disabled=false;schedule()}
+    finally{busy=false;syncActions();schedule()}
   }
   $('refreshChat').onclick=()=>refresh();
   $('older').onclick=()=>refresh(true);
   function controls(){
+    syncActions();
     $('clip').disabled=sending||waiting.length===10;
-    submit.disabled=sending||(!text.value.trim()&&!waiting.length);
+    submit.disabled=clearing||sending||(!text.value.trim()&&!waiting.length);
     text.readOnly=sending;
     $('counter').textContent=text.value.length+' / 2000';
     $('pending').querySelectorAll('button').forEach(b=>b.disabled=sending);
@@ -1203,6 +1278,7 @@ $('demo').onclick=()=>{
       $('fileStatus').textContent='Отправляем сообщение…';
       const r=await request('',{op:'post',key,text:text.value.trim(),count:waiting.length});
       if(!r.message)throw Error(errors.server);
+      lastRead=Math.max(lastRead,r.message.id);
       mine.add(r.message.id);
       if(rendered.has(r.message.id)){rendered.get(r.message.id).remove();rendered.delete(r.message.id)}
       showMessage(r.message);stream.scrollTop=stream.scrollHeight;
@@ -1234,6 +1310,7 @@ $('demo').onclick=()=>{
     }else{
       clearTimeout(timer);window.scrollTo(0,scrollYWork);
       if($('photoDialog').open)$('photoDialog').close();
+      if($('clearDialog').open)$('clearDialog').close();
     }
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else refresh()});
